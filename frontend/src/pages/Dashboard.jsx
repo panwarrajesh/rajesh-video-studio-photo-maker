@@ -395,6 +395,15 @@ export default function Dashboard() {
                 <Icon name="film" size={18} />
                 <span>📐 Blank Canvas</span>
               </button>
+              <button
+                className="btn"
+                onClick={() => nav('/video-enhancer')}
+                style={{ background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(99, 102, 241, 0.35))', border: '1px solid rgba(139, 92, 246, 0.6)', color: '#c084fc', fontWeight: 800, borderRadius: '12px', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '6px' }}
+                title="Upscale video to 4K Ultra HD on device"
+              >
+                <span>✨</span>
+                <span>4K AI Enhancer</span>
+              </button>
             </div>
           </div>
           <div className="hero-creator-art">
@@ -431,8 +440,8 @@ export default function Dashboard() {
             <div className="guide-step-card">
               <div className="step-num">3</div>
               <div className="step-content">
-                <b>3. Export 1080p HD Video</b>
-                <p>Tap <b>'Export'</b> to save full 1080p HD video directly to your phone gallery with sound and no watermark.</p>
+                <b>3. Export 4K / 1080p Video</b>
+                <p>Tap <b>'Export'</b> to save full 4K Ultra HD or 1080p video directly to your phone gallery with sound and no watermark.</p>
               </div>
             </div>
           </div>

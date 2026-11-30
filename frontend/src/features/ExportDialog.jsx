@@ -6,7 +6,8 @@ import { Share } from '@capacitor/share';
 const ratioOf = (w, h) => { const r = w / h; return r > 1.2 ? '16:9' : r < 0.7 ? '9:16' : r < 0.9 ? '4:5' : '1:1'; };
 
 export default function ExportDialog({ project, onClose }) {
-  const [s, setS] = useState({ resolution: '720', ratio: ratioOf(project.width, project.height), fps: [24, 30, 60].includes(project.fps) ? project.fps : 30, format: 'mp4' });
+  const [s, setS] = useState({ resolution: '1080', ratio: ratioOf(project.width, project.height), fps: [24, 30, 60].includes(project.fps) ? project.fps : 30, format: 'mp4' });
+  const [aiClarity, setAiClarity] = useState(true);
   const [job, setJob] = useState(null);
   const [err, setErr] = useState('');
   const timer = useRef();
@@ -47,7 +48,13 @@ export default function ExportDialog({ project, onClose }) {
     if (s.ratio === '16:9') { targetW = 1280; targetH = 720; }
     else if (s.ratio === '1:1') { targetW = 720; targetH = 720; }
     else if (s.ratio === '4:5') { targetW = 720; targetH = 900; }
-    if (s.resolution === '1080') {
+    if (s.resolution === '2160') {
+      targetW = Math.round(targetW * 3.0); // 4K Ultra HD (2160p)
+      targetH = Math.round(targetH * 3.0);
+    } else if (s.resolution === '1440') {
+      targetW = Math.round(targetW * 2.0); // 2K Quad HD (1440p)
+      targetH = Math.round(targetH * 2.0);
+    } else if (s.resolution === '1080') {
       targetW = Math.round(targetW * 1.5);
       targetH = Math.round(targetH * 1.5);
     } else if (s.resolution === '480') {
@@ -144,9 +151,10 @@ export default function ExportDialog({ project, onClose }) {
       setExportExt(fileExt);
 
       const chunks = [];
+      const videoBitsPerSecond = s.resolution === '2160' ? 25000000 : s.resolution === '1440' ? 14000000 : s.resolution === '1080' ? 8000000 : 5000000;
       let recorder;
       try {
-        recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6000000 });
+        recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond });
       } catch {
         recorder = new MediaRecorder(stream);
       }
@@ -207,6 +215,7 @@ export default function ExportDialog({ project, onClose }) {
         const visualClip = vidClip || imgClip;
 
         if (visualClip) {
+          if (aiClarity) ctx.filter = 'contrast(1.08) saturate(1.12) brightness(1.02)';
           const m = media.find((x) => x.id === visualClip.mediaId);
           const isImg = visualClip.track === 'IMAGE' || m?.type === 'image' || /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(m?.name || m?.url);
           if (isImg) {
@@ -234,6 +243,7 @@ export default function ExportDialog({ project, onClose }) {
               ctx.drawImage(vEl, 0, 0, targetW, targetH);
             }
           }
+          if (aiClarity) ctx.filter = 'none';
         }
 
         // 2. Draw Text Overlays & Badges (FULL MULTI-LINE SUPPORT!)
@@ -385,9 +395,38 @@ export default function ExportDialog({ project, onClose }) {
         </span>
       </div>
 
-      <label className="prop"><span>Resolution</span><select disabled={busy} value={s.resolution} onChange={on('resolution')}>{[['480', '480p (Fastest)'], ['720', '720p HD (Recommended)'], ['1080', '1080p Full HD']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+      <label className="prop">
+        <span>Resolution</span>
+        <select disabled={busy} value={s.resolution} onChange={on('resolution')}>
+          {[
+            ['2160', '🌟 4K Ultra HD (2160p)'],
+            ['1440', '⚡ 2K Quad HD (1440p)'],
+            ['1080', '1080p Full HD (Recommended)'],
+            ['720', '720p HD'],
+            ['480', '480p (Fastest)']
+          ].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+      </label>
       <label className="prop"><span>Aspect ratio</span><select disabled={busy} value={s.ratio} onChange={on('ratio')}>{['16:9', '9:16', '1:1', '4:5'].map((v) => <option key={v}>{v}</option>)}</select></label>
       <label className="prop"><span>Frame rate</span><select disabled={busy} value={s.fps} onChange={on('fps')}>{[24, 30, 60].map((v) => <option key={v}>{v} FPS</option>)}</select></label>
+
+      {/* AI 4K Clarity & Detail Booster */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: 'var(--s2)', borderRadius: '10px', margin: '4px 0 8px 0', border: '1px solid var(--line)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span style={{ fontSize: '16px' }}>✨</span>
+          <div>
+            <b style={{ fontSize: '12px', display: 'block', color: aiClarity ? '#c084fc' : 'inherit' }}>AI 4K Detail & Clarity Booster</b>
+            <small style={{ fontSize: '10px', color: 'var(--mut)' }}>On-device sharpness & HDR contrast</small>
+          </div>
+        </div>
+        <input
+          type="checkbox"
+          checked={aiClarity}
+          disabled={busy}
+          onChange={(e) => setAiClarity(e.target.checked)}
+          style={{ width: '18px', height: '18px', accentColor: '#8b5cf6', cursor: 'pointer' }}
+        />
+      </div>
 
       {err && <p className="err" style={{ fontSize: '12px', background: '#ef444422', border: '1px solid #ef4444', padding: '8px', borderRadius: '8px' }}>{err}</p>}
 

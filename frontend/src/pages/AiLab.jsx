@@ -142,6 +142,13 @@ export default function AiLab() {
       <div className="studio-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {/* Navigation tabs */}
         <div className="card" style={{ display: 'flex', gap: '8px', padding: '10px 14px', overflowX: 'auto' }}>
+          <button
+            className={`btn sm ${activeTab === 'enhancer' ? 'primary' : ''}`}
+            onClick={() => setActiveTab('enhancer')}
+            style={activeTab !== 'enhancer' ? { background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.2))', border: '1px solid rgba(139, 92, 246, 0.5)', color: '#c084fc', fontWeight: 700 } : {}}
+          >
+            ✨ 4K Video Enhancer
+          </button>
           <button className={`btn sm ${activeTab === 'script' ? 'primary' : ''}`} onClick={() => setActiveTab('script')}>
             📝 AI Video Script
           </button>
@@ -152,6 +159,66 @@ export default function AiLab() {
             🎨 AI Image & Thumbnail
           </button>
         </div>
+
+        {/* 4K AI Video Enhancer Tab */}
+        {activeTab === 'enhancer' && (
+          <div className="card" style={{ padding: '24px 18px', display: 'flex', flexDirection: 'column', gap: '16px', background: 'radial-gradient(circle at top, rgba(139, 92, 246, 0.12) 0%, var(--s1) 75%)', border: '1px solid rgba(139, 92, 246, 0.3)', borderRadius: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+              <div>
+                <span style={{ fontSize: '11px', background: 'rgba(139, 92, 246, 0.2)', color: '#c084fc', padding: '3px 10px', borderRadius: '12px', fontWeight: 800 }}>
+                  ⚡ 100% LOCAL ON-DEVICE · ZERO SERVER REQUIRED
+                </span>
+                <h2 style={{ fontSize: '20px', margin: '8px 0 4px 0', fontWeight: 800 }}>
+                  ✨ 4K AI Video & Movie Quality Enhancer
+                </h2>
+                <p style={{ color: 'var(--mut)', fontSize: '13px', margin: 0 }}>
+                  Low quality, blurry ya purani video ko super-resolution sharpening, HDR dynamic contrast aur 4K Ultra HD me remaster karein.
+                </p>
+              </div>
+              <button
+                className="btn primary"
+                onClick={() => nav('/video-enhancer')}
+                style={{ background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', border: 'none', padding: '12px 24px', fontWeight: 800, borderRadius: '24px', fontSize: '14px', boxShadow: '0 4px 16px rgba(139, 92, 246, 0.4)' }}
+              >
+                🚀 Open 4K Enhancer Studio
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', marginTop: '6px' }}>
+              <div style={{ background: 'var(--s2)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)' }}>
+                <div style={{ fontSize: '22px', marginBottom: '6px' }}>🔍</div>
+                <b style={{ fontSize: '13px', display: 'block', marginBottom: '4px' }}>Super-Resolution Sharpening</b>
+                <small style={{ color: 'var(--mut)', fontSize: '11px', lineHeight: 1.3, display: 'block' }}>
+                  Unsharp mask filter eliminates blur, bringing out crystal-clear edges, text & textures.
+                </small>
+              </div>
+
+              <div style={{ background: 'var(--s2)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)' }}>
+                <div style={{ fontSize: '22px', marginBottom: '6px' }}>🌟</div>
+                <b style={{ fontSize: '13px', display: 'block', marginBottom: '4px' }}>4K Ultra HD Upscaling</b>
+                <small style={{ color: 'var(--mut)', fontSize: '11px', lineHeight: 1.3, display: 'block' }}>
+                  Upscales 240p, 480p, 720p videos up to 3840×2160 resolution at 25 Mbps high bitrate.
+                </small>
+              </div>
+
+              <div style={{ background: 'var(--s2)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)' }}>
+                <div style={{ fontSize: '22px', marginBottom: '6px' }}>🎨</div>
+                <b style={{ fontSize: '13px', display: 'block', marginBottom: '4px' }}>HDR Cinema Contrast</b>
+                <small style={{ color: 'var(--mut)', fontSize: '11px', lineHeight: 1.3, display: 'block' }}>
+                  Recovers shadow details, enhances dynamic range, and enriches natural cinematic colors.
+                </small>
+              </div>
+
+              <div style={{ background: 'var(--s2)', padding: '14px', borderRadius: '12px', border: '1px solid var(--line)' }}>
+                <div style={{ fontSize: '22px', marginBottom: '6px' }}>⚡</div>
+                <b style={{ fontSize: '13px', display: 'block', marginBottom: '4px' }}>Split-Screen Comparison</b>
+                <small style={{ color: 'var(--mut)', fontSize: '11px', lineHeight: 1.3, display: 'block' }}>
+                  Interactive live slider lets you compare Original vs 4K Enhanced in real time before export!
+                </small>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* AI Script Tab */}
         {activeTab === 'script' && (

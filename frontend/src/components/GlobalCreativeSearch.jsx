@@ -4,6 +4,7 @@ import { Icon } from './Icon.jsx';
 
 export const STUDIOS_CATALOG = [
   { id: 'video', name: 'Video Studio', path: '/editor/new', icon: 'film', cat: 'Video', color: '#6366f1', desc: 'Multi-track non-linear editor, keyframes, chroma key, 4K export' },
+  { id: 'enhancer', name: '4K AI Video Enhancer', path: '/video-enhancer', icon: 'sparkles', cat: 'Video', color: '#8b5cf6', desc: 'Upscale low quality videos & movies to 4K Ultra HD on-device' },
   { id: 'photo', name: 'Photo Studio', path: '/photo-studio', icon: 'image', cat: 'Photo', color: '#ec4899', desc: 'Pro photo editor, RGB curves, HSL, skin retouch, collage, RAW' },
   { id: 'music', name: 'Music Studio (DAW)', path: '/music-studio', icon: 'music', cat: 'Audio', color: '#10b981', desc: 'Mobile DAW, 16-pad drum machine, step sequencer, poly synth, mixer' },
   { id: 'sound', name: 'Sound Engineering', path: '/sound-studio', icon: 'sliders', cat: 'Audio', color: '#06b6d4', desc: 'Waveform editor, FFT spectrum analyzer, vocal remover, voice changer' },

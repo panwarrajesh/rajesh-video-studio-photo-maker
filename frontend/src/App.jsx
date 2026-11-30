@@ -14,6 +14,7 @@ import PodcastStudio from './pages/PodcastStudio.jsx';
 import ScreenStudio from './pages/ScreenStudio.jsx';
 import MusicAcademy from './pages/MusicAcademy.jsx';
 import Marketplace from './pages/Marketplace.jsx';
+import VideoEnhancer from './pages/VideoEnhancer.jsx';
 
 export default function App() {
   const init = useAuth((s) => s.init);
@@ -33,6 +34,7 @@ export default function App() {
       <Route path="/screen-studio" element={<ScreenStudio />} />
       <Route path="/music-academy" element={<MusicAcademy />} />
       <Route path="/marketplace" element={<Marketplace />} />
+      <Route path="/video-enhancer" element={<VideoEnhancer />} />
       <Route path="/login" element={<Navigate to="/" replace />} />
       <Route path="/register" element={<Navigate to="/" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
